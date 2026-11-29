@@ -499,6 +499,12 @@ which costs little: the diff of a small commit is often what its message already
   tooling reads the code. They are different pieces of work, and each answers to a different
   rollback. The install is a sub-branch of its own, never one of the settings under the
   environment trunk.
+  - **The lock file moves once, in the install sub-branch.** Whatever the lock records —
+    `engines`, `devDependencies`, `peerDependencies`, `overrides` — is declared in `package.json`
+    by commits inside that sub-branch, and the one commit that regenerates the lock file closes
+    it. A field the lock does not record, such as `scripts` or `description`, is not an install
+    and stands in a sub-branch of its own, where the lock file is not touched. A second sub-branch
+    that moves the lock file means the install was split by accident, and the two are one.
 - **A piece that directly serves the implementation stands immediately before it, whatever its
   size.** The order by cost ranks pieces that have no bearing on one another. Where one piece
   exists for the implementation — the packages its classes import — it is placed next to the
