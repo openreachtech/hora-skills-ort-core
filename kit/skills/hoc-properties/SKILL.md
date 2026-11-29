@@ -37,21 +37,27 @@ const next = Scalar.create({
 })
 ```
 
-### A collection is built, then used all at once
+### Every element of a collection is treated as an equal
 
 **Code that makes an instance mutable is prohibited, uniformly — the reassignment prohibition is
-one means to that, and a collection is no exception.** The one thing an Array or a Set allows is
-being built: elements are added while the collection is assembled, and the finished collection is
-then used all at once, every element together. A collection added to or taken from between reads,
-while the instance is in use, is state that changes; the change goes to a new instance through
-the factory method instead.
+one means to that, and a collection is no exception.** An Array or a Set holds elements that are
+all treated as equals: none is singled out by its position or by a condition, so the collection
+never holds a `[3]` and a `[0]` that differ in kind.
+
+A collection is used in one of two ways, and the way decides whether it may change while the
+instance is in use. In the first, the class has an entry-point method that handles every element
+at once: what that method returns changes when the collection does, so the collection is state —
+it is built, and the change goes to a new instance through the factory method instead. In the
+second, the class has no such method and only adds at one end and takes from the other, as a queue
+does: no result depends on what the collection holds as a whole, so the collection is not state.
 
 This holds wherever the collection sits — a property, or anything under its object path — and a
 Set is held to it exactly as an Array is.
 
 - **A builder edits its collection until it builds.** In the Builder Pattern, the editing period
   runs until `#buildXxxx()` is called on the values the collection property holds. Until then,
-  elements are added to it; from that call on, it is used all at once like any other.
+  elements are added to it; from that call on, its elements are handled together like any other
+  collection's.
 
   ```javascript
   // OK: the builder's collection is edited until #buildQuery() uses it
@@ -68,9 +74,32 @@ Set is held to it exactly as an Array is.
   }
   ```
 
+- **A queue is the second way a collection is used.** A queue has no entry-point method that
+  handles all of its elements. It adds elements at the tail and takes them from the head, so every
+  element is handled alike and only its turn differs; the head is whichever element has waited
+  longest, never one with a role of its own. No result of the class depends on what the collection
+  holds as a whole, so adding and taking at its ends is not state that changes. Reading or
+  replacing an element in between, by position or by condition, stays prohibited.
+
+  ```javascript
+  // OK: a queue adds at the tail and takes from the head
+  enqueue ({
+    topic,
+  }) {
+    this.topics.push(topic)
+
+    return this
+  }
+
+  dequeue () {
+    return this.topics.shift()
+      ?? null
+  }
+  ```
+
 - **Its elements are used through a higher-order function**, as `/hoc-higher-order-functions`
-  settles. Taking an individual element out — `[n]` on an Array, `values().next()` or
-  `[...set][0]` on a Set — is not using the collection all at once.
+  settles. Taking an individual element out by its position — `[n]` on an Array, `values().next()`
+  or `[...set][0]` on a Set — singles one element out of the others.
 - **An element is never replaced in place.** Taking a position — `indexOf()`, `findIndex()` —
   and replacing what sits there with `splice(index, 1, newEntity)` is `array[index] = newEntity`
   under another name. The changed collection is another array, built with `map()`.
@@ -83,7 +112,8 @@ Set is held to it exactly as an Array is.
 - For the policy of not deep-freezing collections, see the class design principles convention.
 
 ```javascript
-// NG: the collection grows while the instance is in use
+// NG: the collection grows while the instance is in use, so what the methods that handle every
+// entity return changes
 addEntity ({
   title,
 }) {

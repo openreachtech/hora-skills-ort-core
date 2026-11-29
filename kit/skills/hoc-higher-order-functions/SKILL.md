@@ -110,7 +110,7 @@ values
 ## Do not access array elements by subscript (`[]`)
 
 - Accessing an individual array element via the `[]` operator (`array[0]` / `array[i]`) is prohibited.
-- Pulling out a specific element to handle it specially violates "Treat all elements of an array equally in higher-order functions" (above), and is a circumvention of the discipline that a collection is "always used all at once" (the property-definition convention).
+- Pulling out a specific element to handle it specially violates "Treat all elements of an array equally in higher-order functions" (above), and is a circumvention of the discipline that every element of a collection is treated as an equal (the property-definition convention).
 - Handle every element together with a higher-order function — `map` / `filter` / `reduce` / `Array.from`, etc. — without pulling out individual elements.
 
 ```javascript

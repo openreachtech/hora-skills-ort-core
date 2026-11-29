@@ -32,6 +32,27 @@ test that checks the change from one that asserts nothing.
   | Fix B | green | green | red |
   | Fix C | green | green | green |
 
+### Several classes in one branch stack their tests as a group
+
+**Where one branch changes several classes, every test commit comes first, one per class, and
+the implementation commits follow in the same class order.** The table above is not one way among
+others for such a branch; it is the order. Test and implementation are not paired off class by
+class.
+
+```
+Update test for AlphaInflator to expect #defineBridgeHandler()
+Update test for BetaInflator to expect #defineBridgeHandler()
+Update AlphaInflator to define #defineBridgeHandler()
+Update BetaInflator to define #defineBridgeHandler()
+```
+
+- **The `Update test for` subjects then stand in one run**, so a reader finds every test commit of
+  the branch at a glance. Paired off, they are scattered down the log between the implementations.
+- **A commit of another kind does not join the run.** A follow-up comment, an export, a class the
+  others are built on: where a branch would hold one of those beside the group, the commits are
+  not of equal standing, and the branch becomes a nested trunk with each kind on a sub-branch of
+  its own. How that trunk is cut and merged belongs to the git branch convention.
+
 ### Adding puts the tests first
 
 **A class, a member or a behavior that is being added has its tests committed before its
