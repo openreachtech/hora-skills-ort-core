@@ -4,15 +4,7 @@ describe('IGNORED_ADVISORIES', () => {
   describe('default export', () => {
     describe('should carry each listed entry', () => {
       test('when imported', () => {
-        const expected = [
-          expect.objectContaining({
-            id: 'GHSA-gcqx-w48m-w2h4',
-            package: 'deepmerge',
-            path: 'jest > @jest/core > jest-config > deepmerge',
-            reason: expect.stringMatching(/\S/u),
-            removeWhen: expect.stringMatching(/\S/u),
-          }),
-        ]
+        const expected = []
 
         const received = IGNORED_ADVISORIES
 
