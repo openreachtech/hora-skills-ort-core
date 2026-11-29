@@ -952,6 +952,16 @@ Merge the core/ rename in the repository documents
     order.
   - **The subject names the whole the trunk gathers**, at the altitude of its opening marker,
     since one commit now stands for every branch it received.
+  - **A later stage is rebased onto what the earlier stage left.** Where a trunk takes its
+    sub-branches in stages — an octopus, then another — every branch of the later stage is
+    rebased onto the tip the earlier merge made, and only then merged. Merged from the base it was
+    cut from, a branch carries its dependencies and its conflicts into the merge commit, which is
+    the one place nobody reviews them; rebased first, they are settled inside its own commits, and
+    the merge only gathers.
+    - **Where two sub-branches conflict, the one the other depends on goes into the earlier
+      stage**, and the other is rebased onto that stage before it is merged.
+    - **A nested trunk among them is rebased with `-r`**, as every rebase is, so that its own
+      merges survive the move.
 
 ## Carrying a change onto a branch by hand
 
