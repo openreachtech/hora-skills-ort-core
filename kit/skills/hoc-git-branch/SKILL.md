@@ -814,6 +814,11 @@ Merge the core/ rename in the repository documents
   tip.** The commits inside a branch may stand red on purpose, as `/hoc-git-commit-order` lays
   out; the branch as a whole may not, at the point it goes back. Run the suite after the rebase
   above, on the tip that will merge — see `/hoc-workflows`.
+  - **A merge into a nested trunk may stand red.** A sub-branch whose test arrives before the
+    change it checks, or a global switch such as a module-system change that breaks the suite
+    until its consumers follow, merges into the nested trunk without a green suite. The whole
+    trunk is green, test and lint both, at the point it merges into the outer trunk, and a pull
+    request is opened only from there.
 - **Delete the branch once it is merged.** Its name was written for whoever watched the work in
   flight, and that reader is gone. This includes a trunk that merges into another trunk —
   `release/x.x.x`, `hotfix/xxxx`, `dev` and `env` are all deleted once they land on `main`.
