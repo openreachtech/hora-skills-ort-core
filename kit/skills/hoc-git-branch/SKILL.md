@@ -318,7 +318,24 @@ split the line into sub-branches.
 - **A finished line is turned into the structure by going back to a diff.** The line is kept
   under a tag before anything moves, so that the original is one `git switch` away. The branch
   is then reset to its base without touching the working tree, which turns the commits back into
-  a diff, and the pieces are committed afresh, each sub-branch cut from the trunk.
+  a diff, and the pieces are committed afresh, each sub-branch cut from the trunk. The procedure
+  in order, with the audit that closes it, is in
+  [shaping-procedure.md](./references/shaping-procedure.md), and a tree that passes the audit is
+  drawn in [worked-example.md](./references/worked-example.md).
+  - **The tag is the only thing a rewrite leaves behind, and it is named `keep/<branch>/<n>`.**
+    `<n>` counts the rewrites of that branch. Either the latest tag alone is kept, moved on at each
+    rewrite, or every one is kept; the person asking says which, and every one is the default.
+    No other name holds a version: not `<branch>-old`, not `tmp/`, `wip/` or `scratch/`, not a
+    stash.
+  - **Identity is checked by `git diff --quiet keep/<branch>/<n> <branch>`**, which is silent when
+    the rebuilt branch holds the same files as the line it replaced. A person can run that one
+    command to see that nothing was lost.
+  - **"Clean up" deletes the whole `keep/<branch>/` namespace at once**, and nothing else.
+  - **The AI audits the result itself before reporting.** `scripts/audit-branch-shape.sh` measures
+    the shape — sub-branch size, areas touched, commits moving the lock file, implementation
+    before test, refs left behind — and the AI that built the tree fixes every finding and runs it
+    again. No plan is put before a person for approval first: the structure follows from the work,
+    and the audit is what catches a shape that does not.
 - **A change found after the structure is built is folded by kind, never by cause.** A
   documentation fix that surfaces once the code and documentation sub-branches exist goes onto the
   documentation sub-branch, as one more commit beneath its single merge. It does not go into the
@@ -482,6 +499,12 @@ which costs little: the diff of a small commit is often what its message already
   tooling reads the code. They are different pieces of work, and each answers to a different
   rollback. The install is a sub-branch of its own, never one of the settings under the
   environment trunk.
+  - **The lock file moves once, in the install sub-branch.** Whatever the lock records —
+    `engines`, `devDependencies`, `peerDependencies`, `overrides` — is declared in `package.json`
+    by commits inside that sub-branch, and the one commit that regenerates the lock file closes
+    it. A field the lock does not record, such as `scripts` or `description`, is not an install
+    and stands in a sub-branch of its own, where the lock file is not touched. A second sub-branch
+    that moves the lock file means the install was split by accident, and the two are one.
 - **A piece that directly serves the implementation stands immediately before it, whatever its
   size.** The order by cost ranks pieces that have no bearing on one another. Where one piece
   exists for the implementation — the packages its classes import — it is placed next to the
@@ -791,6 +814,11 @@ Merge the core/ rename in the repository documents
   tip.** The commits inside a branch may stand red on purpose, as `/hoc-git-commit-order` lays
   out; the branch as a whole may not, at the point it goes back. Run the suite after the rebase
   above, on the tip that will merge — see `/hoc-workflows`.
+  - **A merge into a nested trunk may stand red.** A sub-branch whose test arrives before the
+    change it checks, or a global switch such as a module-system change that breaks the suite
+    until its consumers follow, merges into the nested trunk without a green suite. The whole
+    trunk is green, test and lint both, at the point it merges into the outer trunk, and a pull
+    request is opened only from there.
 - **Delete the branch once it is merged.** Its name was written for whoever watched the work in
   flight, and that reader is gone. This includes a trunk that merges into another trunk —
   `release/x.x.x`, `hotfix/xxxx`, `dev` and `env` are all deleted once they land on `main`.
@@ -924,6 +952,16 @@ Merge the core/ rename in the repository documents
     order.
   - **The subject names the whole the trunk gathers**, at the altitude of its opening marker,
     since one commit now stands for every branch it received.
+  - **A later stage is rebased onto what the earlier stage left.** Where a trunk takes its
+    sub-branches in stages — an octopus, then another — every branch of the later stage is
+    rebased onto the tip the earlier merge made, and only then merged. Merged from the base it was
+    cut from, a branch carries its dependencies and its conflicts into the merge commit, which is
+    the one place nobody reviews them; rebased first, they are settled inside its own commits, and
+    the merge only gathers.
+    - **Where two sub-branches conflict, the one the other depends on goes into the earlier
+      stage**, and the other is rebased onto that stage before it is merged.
+    - **A nested trunk among them is rebased with `-r`**, as every rebase is, so that its own
+      merges survive the move.
 
 ## Carrying a change onto a branch by hand
 
