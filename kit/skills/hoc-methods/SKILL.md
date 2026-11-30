@@ -59,6 +59,67 @@ formatName () {
 }
 ```
 
+## A boolean method is defined with its negative
+
+**A module that does not know the contexts it will be called in defines every boolean method it
+opens on both sides, positive and negative, as far as the words allow.** The two are mutually
+exclusive, and a caller asks the predicate it means rather than writing `!` in front of a call.
+
+```javascript
+// NG: the caller negates
+if (!validator.isValid()) {
+  // ...
+}
+
+// OK: the caller asks the predicate it means
+if (validator.isInvalid()) {
+  // ...
+}
+
+// OK: the same inside a callback
+this.rules.find(it => it.isInvalid())
+```
+
+- **What decides it is how independent the module is.** A module meant to be taken into
+  contexts it cannot foresee cannot know which side its callers will need, so the interface it
+  opens offers both.
+- **A method asked only inside a closed system may carry one side.** A private method, and a
+  public method called only by the other classes of the same closed system, has callers that are
+  all known, and where they all ask one side, that side is the whole of it — `#shouldThrow()`,
+  `#canGoNext()`.
+
+### The body sits on the side the specification speaks in
+
+**The side the specification states carries the body, and the other side is written as its
+negation.** Where the specification states when something is valid, `#isValid()` carries the
+body and `#isInvalid()` returns `!this.isValid()`.
+
+```javascript
+isInvalid () {
+  return !this.isValid()
+}
+
+isValid () {
+  return this.findInvalidRule() === null
+}
+```
+
+- **The specification is never inverted to write the body.** Restating its condition on the
+  opposite side buys nothing but a shorter line somewhere, which is code golf, and it leaves the
+  code no longer matching the specification line by line.
+- **That one line is the only `!` the pair needs.** A class that derives the pair from a base
+  writes the side carrying the body, and the base supplies the other.
+
+### The negative takes a word of its own
+
+**The negative side is named with a word that states the opposite on its own** — `invalid` for
+`valid`. A name carries no standalone `no`, `not` or `non`, so the negative cannot be made by
+putting one in front of the positive.
+
+- **Where no such word exists, only the positive is defined.** `#isArray()` has no negative,
+  because there is no word of its own for a value that is not an Array, and `#isNotArray()` is
+  not a name. The caller then writes `!isArray()`, and that is the one place a caller negates.
+
 ## A method that extracts resolves the value; it does not interpret it
 
 **Where a method's job is to take a value out of something — a config, a payload, a
