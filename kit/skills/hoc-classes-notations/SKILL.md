@@ -47,6 +47,37 @@ Within the method categories (6 and 8), the order is **the order of appearance i
 
 **For instance methods, the call outline of the private methods takes priority.** Therefore abstract members are not collected and placed at the end; they go at their first-appearance position in the outline.
 
+**A non-public method is never placed between two public methods.** Where two public methods
+both call it, it goes after the later of the two, not at its first appearance in the outline. A
+reader walking the public methods reads them as one run, and a member wedged into that run breaks
+it at something nobody outside the class asks for.
+
+```javascript
+// NG: the non-public method sits at its first appearance, between its two public callers
+isValid () {
+  return this.findInvalidRule() === null
+}
+
+findInvalidRule () { ... }
+
+resolveError (...) {
+  const invalidRule = this.findInvalidRule()
+  // ...
+}
+
+// OK: it comes after both of its public callers
+isValid () {
+  return this.findInvalidRule() === null
+}
+
+resolveError (...) {
+  const invalidRule = this.findInvalidRule()
+  // ...
+}
+
+findInvalidRule () { ... }
+```
+
 **The outline never reaches across the placement order above.** The blocks are settled first, and the
 outline only ever orders the members inside one of them. A member does not leave its block because
 something in another block calls it earlier.
