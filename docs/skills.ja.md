@@ -27,6 +27,7 @@
 | `hoc-classes-inflators` | inflator(バインドメソッド)の規約。引数で渡されたクラスをバインドし、`BoundCtorRegistry` でメモ化した派生サブクラスを返すパターンと、その命名・引数。 |
 | `hoc-properties` | プロパティの規約。コンストラクタ内で `this` に設定、不変（プロパティパス配下も含めて再代入禁止）、コレクションは組み立ててから全要素をまとめて使います。 |
 | `hoc-accessors` | アクセサ(getter/setter)の規約。不変性のため setter は禁止、getter 本体は分岐もメソッド呼び出しも持たないプロパティ参照に留めます。 |
+| `hoc-validation` | 値の検証の規約。値とそこから組み立てた rule を保持する validator、制約 1 つにつき 1 つの rule クラス、本体は valid の条件に置きその否定を併せて定義すること、rule の集合を static getter で名指すこと、何も検証しない場所に置く `Sentinel~` validator。 |
 
 ## メンバーとスコープ
 

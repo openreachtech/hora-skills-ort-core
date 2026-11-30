@@ -27,6 +27,7 @@ Each skill lives at `kit/skills/<name>/`, directly under the skills directory, a
 | `hoc-classes-inflators` | The inflator (binding) method pattern — bind the class passed as an argument and return a derived subclass memoized via `BoundCtorRegistry` — plus its naming and arguments. |
 | `hoc-properties` | Property conventions — set on `this` in the constructor, immutable (no reassignment, under the property path too), and a collection built, then used all at once. |
 | `hoc-accessors` | Getter/setter conventions — setters prohibited for immutability, and getter bodies kept to a property reference, with no branching and no method call. |
+| `hoc-validation` | How a value is validated — a validator holding the value and the rules built from it, one rule class per constraint, the valid condition as the body with its negation beside it, the rule set named by a static getter, and a `Sentinel~` validator for a place that checks nothing. |
 
 ## Members and scope
 
