@@ -122,6 +122,20 @@ object.containsInvalidTag() // boolean (third-person singular contains → boole
 - This originates from Java conventions established by Sun Microsystems in the late 1990s (methods returning boolean start with a third-person singular verb or an auxiliary verb: `is...()` / `has...()` / `can...()` / `should...()`, etc.), which spread as a standard to later languages.
 - Conversely, if a predicate is named correctly, the return type can be inferred even without JSDoc (e.g. `object.lovesWithoutConditions()` → readable as boolean because it's a third-person singular verb).
 
+## A name carries no standalone negation word
+
+- **A standalone negation word is a word whose only meaning is negation**: `no`, `not`, `non`.
+  None of them appears in a name — no `isNotArray()`, no `hasNoEntity()`, no `nonEmptyNames`.
+- A name stating what a thing is not leaves the reader to work out what it is, and a condition
+  built from it stacks one negation on another as soon as it is negated in turn
+  (`!isNotArray()`).
+- **A word that negates and also means something is not one.** `invalid`, `unused` and
+  `disabled` each name a state of their own, so `isInvalid()` is a name and `isNotValid()` is
+  not.
+- **An identifier-like phrase is outside the rule.** Where `not` is part of a fixed phrase the
+  name is used as an identifier for — an error class named after the condition it reports, such
+  as `NotFoundError` — the phrase is the identifier, and no positive name could stand in for it.
+
 ## Criteria for using abbreviations
 
 - The criteria and whitelist (shared between JS and CSS) for which abbreviations may be used are collected in [references/abbreviations.md](./references/abbreviations.md).
