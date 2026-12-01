@@ -167,6 +167,35 @@ description is a judgement that could be accepted while those URLs are rejected,
 commit of its own — and a subject reaching for an umbrella over all five, such as *fulfill the
 placeholders*, is the "and" in disguise that the test turns away.
 
+**A branch that bundles pieces of one kind of work puts what is new first.** Where the line holds
+several like pieces — entries added to one field and entries raised in the same field, several
+classes of one family — the sequence above ranks none of them against another, because every piece
+is the same kind of work. What separates them is whether a commit brings something that was not
+there or carries forward something that was.
+
+```
+Add alpha-package to overrides: in package.json
+Update beta-package of overrides: in package.json to ^2.1.0
+Update gamma-package of overrides: in package.json to ^3.0.2
+Update package-lock.json after npm install
+```
+
+- **`Add`, `Declare` and `Define` come first, and `Update` and `Retake` follow.** The commit that
+  regenerates a lock file stays last, as the commit convention says.
+- **The reason is that something new conflicts with nothing, and what follows may use it.** A new
+  entry or a new class touches no line another commit changes, and a later commit can build on it.
+  Raising or redoing something that stands reaches into text the rest of the line may also touch,
+  so it waits until what is new is in place.
+- **The reason a behavior change leads does not reach this case.** That rule puts a behavior
+  change at the head so that it stands directly against the state it changed. A new entry leaves
+  the state an update compares against untouched, so putting it first costs that comparison
+  nothing.
+- **It holds for pieces of one kind.** Where the line also holds a structural change or a lone
+  behavior change of another kind, those keep the sequence above, and this ordering applies to the
+  like pieces among them.
+- **A dependency overrides the rule.** Where a new piece relies on an update made earlier, the
+  update goes first; the last paragraph below says why.
+
 **A test and the implementation it covers are not ordered by this sequence.** The implementation
 is the behavior change, so the sequence would lead with it, and the red-first rule above says
 otherwise. That rule governs the pair; the sequence orders whatever else the line holds.
