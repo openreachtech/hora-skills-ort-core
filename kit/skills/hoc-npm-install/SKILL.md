@@ -42,12 +42,11 @@ says when this route is taken; otherwise the person who asked for the install de
 npm install @openreachtech/<package> --min-release-age-exclude='@openreachtech/<package>'
 ```
 
-- **The safety check is the diff between the version installed in the repository at that
-  moment and the version about to be installed.** Read it in full, the changes to
-  dependencies and to install scripts included, and look for malware and dangerous code.
-  A check made in an earlier session, or reported by somebody else, does not count.
-- **A package under the organization's own scope: the agent reads the diff itself.** Where
-  it finds nothing dangerous, it runs the command without being asked.
+- **The safety check is `/hoc-npm-vet-version`, made on the version about to be installed
+  against the version installed in the repository at that moment.** A check made in an
+  earlier session, or reported by somebody else, does not count.
+- **A package under the organization's own scope: the agent vets the version itself.** Where
+  the version passes, it runs the command without being asked.
 - **A package of another party needs the user's strong consent.** The agent reads the diff,
   shows the user what it found, and asks. It runs the command only after the user has
   consented in so many words; silence, and a remark that merely refines the rule, are not
