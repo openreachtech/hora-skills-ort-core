@@ -97,7 +97,7 @@
 | :-- | :-- |
 | `hoc-npm-adopt-tool` | サードパーティ製ツールをそもそも導入してよいかを定める。導入の理由として通るものと通らないもの、install 前に tarball を精査する監査、そのツールを名指すモジュールをひとつに閉じるラッパー。導入後の版の移動は `hoc-npm-raise-deps` のもの。 |
 | `hoc-npm-categorize-deps` | パッケージをマニフェストのどの欄に宣言するかを定める。peer が買うもの、両者の範囲が食い違ったときにパッケージマネージャが何をするか、そして 2 本目のコピーがなぜ設計で避けるべき失敗なのか。宣言済みの版を動かすのは `hoc-npm-raise-deps` のもの。 |
-| `hoc-npm-install` | `npm install` でパッケージを追加するときの規約。コマンドの前に何を決めておくか、停止は迂回せず読むこと、公開日数の検疫をコマンド全体では決して外さないこと、同一セッションの安全確認を経たときだけ開く 1 パッケージの例外。停止が何を求めるかは `hoc-npm-vulnerability` と `hoc-npm-install-scripts`、パッケージを採用してよいかは `hoc-npm-adopt-tool`、どのマニフェストの欄に書くかは `hoc-npm-categorize-deps` の担当です。 |
+| `hoc-npm-install` | `npm install` でパッケージを追加するときの規約。コマンドの前に何を決めておくか、停止は迂回せず読むこと、公開日数の検疫をコマンド全体では決して外さないこと、同一セッションで `hoc-npm-vet-version` の確認を経たときだけ開く 1 パッケージの例外。他者のパッケージは、audit の解決と公開された機能の即時利用を除いて同意が要ること。停止が何を求めるかは `hoc-npm-vulnerability` と `hoc-npm-install-scripts`、パッケージを採用してよいかは `hoc-npm-adopt-tool`、どのマニフェストの欄に書くかは `hoc-npm-categorize-deps` の担当です。 |
 | `hoc-npm-install-scripts` | install スクリプトの実行を許可制で決める仕組み。deny を既定とすること、設定を先に置いて install を後にする順序、スクリプトの有無を実行せずに報告する dry run。 |
 | `hoc-npm-npmrc` | npm の設定ファイル `.npmrc` の書き方。各設定は `=` の両側に空白を置いた `key = value` で書き、`npm config set` は使わず直接編集する。各設定の意味は、それを有効にする規約の担当です。 |
 | `hoc-npm-vulnerability` | `npm audit` が報告したときの作業順。宣言済みの版を範囲内で上げる、推移的依存を `overrides` で上げる、検疫期間内の修正版、修正版のない報告。後者は、承認を待たずに登録して報告し、コードの組み直しはユーザーの go があるときだけ行い、登録は親のない issue で後日見直す。audit だけでは足りない理由と、audit は install して測ること。止められた版を例外として入れることは `hoc-npm-install` の担当です。 |
