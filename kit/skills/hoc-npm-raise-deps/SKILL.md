@@ -42,6 +42,18 @@ already permitted, and in every one of the four the lockfile held the older rele
   of its own, one per package, and grouping several into one pass hides which of them broke
   something.
 
+## A release younger than the quarantine waits for a later pass
+
+**This pass keeps the release-age quarantine.** An entry whose newest permitted release is
+younger than the quarantine is left where it is, and a later pass takes it once the release is
+old enough. Waiting costs nothing here: the raise records what the project was last known to
+work against, and no work stops for want of that release.
+
+- **The exception route is not this pass's.** Taking one held-back version past the quarantine
+  is for a version wanted as an advisory's fix, or for a feature its release has just
+  published, and `/hoc-npm-vulnerability` and `/hoc-npm-install` take those. A raise with
+  neither reason has no case to open it.
+
 ## Raising a floor is a record, not an upgrade
 
 **Nothing resolves differently because a floor moved.** The caret already permitted the
