@@ -47,12 +47,16 @@ npm install @openreachtech/<package> --min-release-age-exclude='@openreachtech/<
   earlier session, or reported by somebody else, does not count.
 - **A package under the organization's own scope: the agent vets the version itself.** Where
   the version passes, it runs the command without being asked.
-- **A package of another party needs the user's strong consent.** The agent reads the diff,
-  shows the user what it found, and asks. It runs the command only after the user has
-  consented in so many words; silence, and a remark that merely refines the rule, are not
-  consent. Where the user does not consent, the package is not installed past the quarantine:
-  for an advisory's fix the user chooses the way forward under `/hoc-npm-vulnerability`, and
-  otherwise the install waits until the release is old enough.
+- **A package of another party needs the user's strong consent, except for the two purposes
+  below.** The agent vets the version, shows the user what it found, and asks. It runs the
+  command only after the user has consented in so many words; silence, and a remark that merely
+  refines the rule, are not consent. Where the user does not consent, the package is not
+  installed past the quarantine, and the install waits until the release is old enough.
+- **Two purposes need no consent, and only for a version that has passed
+  `/hoc-npm-vet-version`.** One is resolving an advisory the audit reports; the other is using
+  a feature the new release has just published. For these the agent runs the command without
+  being asked, as it does for a package of the organization's own scope. Every other purpose
+  keeps the consent above.
 - **Where no version is installed, there is nothing to diff, and this route is not open.**
   The quarantine stands until the release is old enough.
 - **Name the exact package, never the scope.** `'@openreachtech/*'` also exempts a version
