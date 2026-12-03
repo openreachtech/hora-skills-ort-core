@@ -36,7 +36,7 @@ The ordering is the whole rule, and it is asymmetric:
 | Adding a key | **Before** the new code starts. It reads the key on boot |
 | Removing a key | **After** the old code has stopped. It is still reading it until then |
 
-A missing key usually does not crash anything. It arrives as `null`, the application starts, and it
+A missing key usually does not crash anything. It arrives empty, the application starts, and it
 fails later somewhere that says nothing about configuration. Chapter 4 lists the required keys so
 you catch this by reading, not by an outage.
 

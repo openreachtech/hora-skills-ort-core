@@ -1,6 +1,6 @@
 ---
 name: hoc-git-commit-order
-description: "The order commits land in once the work has been split: which of a test and the change it checks goes first, and how the rest of a branch is sequenced. Use when deciding which commit comes first, when tests and implementation change together, or when something is removed or a limit is lowered. What belongs in a single commit belongs to the git commit convention; which test cases fail against the old code, to the Jest convention."
+description: "The order commits land in once the work has been split: which of a test and the change it checks goes first, and how the rest of a branch is sequenced. Use when deciding which commit comes first, when tests and implementation change together, or when something is removed or a limit is lowered. What belongs in a single commit belongs to the git commit convention; which test cases fail against the old code, to the project's test convention (Jest, for JavaScript)."
 ---
 
 # Git Commit Order
@@ -63,7 +63,7 @@ reviewed. This is test-driven development written into the history rather than i
 
 - **A test commit in which nothing fails asserts nothing.** It may hold cases that pass —
   covering behavior the change leaves alone — but not only those. Which cases fail against the
-  unchanged code, and which pass, is read as the Jest convention (`/hoc-jest`) describes.
+  unchanged code, and which pass, is read as the project's test convention describes (`/hoc-jest` for JavaScript).
 
 ### Reducing puts the implementation first
 

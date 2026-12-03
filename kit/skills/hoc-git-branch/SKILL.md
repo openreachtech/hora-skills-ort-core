@@ -252,7 +252,7 @@ The shape of the name settles nothing. `release/x.x.x` is a trunk and
 | Kind of repository | Cut from `main` |
 | :-- | :-- |
 | boilerplate | `release/x.x.x` |
-| npm package | `release/x.x.x`, `env` |
+| package | `release/x.x.x`, `env` |
 | application | `release/x.x.x`, `env`, `hotfix/xxxx` — and `dev`, in an older application only |
 
 Every other branch is cut from one of these. **Where the one it needs does not exist yet, it is
@@ -499,12 +499,13 @@ which costs little: the diff of a small commit is often what its message already
   tooling reads the code. They are different pieces of work, and each answers to a different
   rollback. The install is a sub-branch of its own, never one of the settings under the
   environment trunk.
-  - **The lock file moves once, in the install sub-branch.** Whatever the lock records —
-    `engines`, `devDependencies`, `peerDependencies`, `overrides` — is declared in `package.json`
-    by commits inside that sub-branch, and the one commit that regenerates the lock file closes
-    it. A field the lock does not record, such as `scripts` or `description`, is not an install
-    and stands in a sub-branch of its own, where the lock file is not touched. A second sub-branch
-    that moves the lock file means the install was split by accident, and the two are one.
+  - **The lock file moves once, in the install sub-branch.** Whatever the lock records, as
+    the manifest declares it (in a `package.json`: `engines`, `devDependencies`,
+    `peerDependencies`, `overrides`), is written by commits inside that sub-branch, and the one
+    commit that regenerates the lock file closes it. A manifest field the lock does not record,
+    such as `scripts` or `description`, is not an install and stands in a sub-branch of its own.
+    A second sub-branch that moves the lock file means the install was split by accident, and the
+    two are one.
 - **A piece that directly serves the implementation stands immediately before it, whatever its
   size.** The order by cost ranks pieces that have no bearing on one another. Where one piece
   exists for the implementation — the packages its classes import — it is placed next to the
@@ -528,15 +529,15 @@ which costs little: the diff of a small commit is often what its message already
   without them. Merged as a sibling of the family at the top level, it stands apart from what it
   registers; inside the family's trunk it comes after the last class and closes the trunk.
 - **An octopus merge bundles branches of equal standing, and a module that only declares types
-  does not stand equal to what it declares.** Where one trunk gathers both the implementation of
-  a class family and such a module, the implementation branches are what the bundle holds, and
-  the declaring branch is not among them.
+  (a `.d.ts` file, say) does not stand equal to what it declares.** Where one trunk gathers both
+  the implementation of a class family and such a module, the implementation branches are what
+  the bundle holds, and the declaring branch is not among them.
   - **In a sequence of local merges it goes last**, after every implementation branch.
   - **In an octopus merge it is not a leg.** Bundle the implementation branches, then merge the
     declaring branch on its own, onto the tip the octopus has just made.
-  - **The suite settles nothing here.** A module read only by the annotations around it is
-    depended on by nothing at run time, so it stands wherever it is put and no merge commit
-    fails. Where the rule above takes its answer from the suite, this one has only the reading.
+  - **The suite settles nothing here, where types are erased before run time.** A module read
+    only by the annotations around it is depended on by nothing at run time, so it stands wherever
+    it is put and no merge commit fails.
   - **The commit verbs settle nothing either.** The declaring branch and the branches it declares
     for can both open with verbs for what did not exist before, so the difference of kind that
     puts a level between siblings does not reach this. What parts them is that one is implemented

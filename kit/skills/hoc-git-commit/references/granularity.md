@@ -123,7 +123,7 @@ generated artifact, an initial scaffold. What makes them legitimate is that they
 | Mechanical rename and logic edit | A rename is verified by scanning that it is uniform. One hand-edited line hidden among 200 renamed ones is invisible. |
 | Formatting or lint fixes and substance | Whitespace churn buries the two lines that matter. |
 | Dependency raises and code that uses them | The raise is a separate risk with a separate rollback. |
-| Generated artifacts (`package-lock.json`, generated types) and hand-written source | Generated diffs are large and unreviewable; keeping them separate keeps the source commit readable. |
+| Generated artifacts (a lock file, generated types) and hand-written source | Generated diffs are large and unreviewable; keeping them separate keeps the source commit readable. |
 | Unrelated files that happen to be dirty | They are unrelated. This is the most common cause of an accidental umbrella commit. |
 
 Registering a new artifact in an index or export barrel is its own commit as well. Adding the
@@ -138,7 +138,7 @@ and why it is the one that turns the suite red, belongs to the commit order conv
 
 **A new module never shares a commit with another module, and never shares one with its own
 tests. There is no exception to either.** One new class takes its tests, then its implementation,
-then its entry in the export barrel — three commits of its own, so two classes are six. This is
+then its barrel entry if it has one. Three commits of its own, or two with no barrel. This is
 the coding charter's *Keep Everything One by One* applied to history: a commit the reader has to
 pull two facts out of is the oversight trap the charter names, and the subject line is where the
 second fact goes missing.

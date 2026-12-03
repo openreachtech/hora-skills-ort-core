@@ -67,7 +67,7 @@ For each leaf, in the order the leaf gives:
    `git apply --cached` where one file holds changes of more than one kind.
 2. The test or the red side first, then the change it checks. A move or rename leads the leaf it
    belongs to, and the pointers to the moved file come after it.
-3. One file, one change, per commit; one `package.json` field per commit.
+3. One file, one change, per commit; one manifest field per commit.
 4. Check the leaf is what was named: `git diff --cached` and `git diff` must show the split that
    was intended, and nothing may remain in the working tree once the last leaf is committed.
 

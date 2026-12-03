@@ -1,10 +1,12 @@
-import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const repoRoot = fileURLToPath(new URL('../../../../', import.meta.url))
 const sourceRoot = join(repoRoot, 'kit/skills')
 const outputRoot = join(repoRoot, 'dist/skills')
+const declarationSource = join(repoRoot, 'kit/hora-package.json')
+const declarationOutput = join(repoRoot, 'dist/hora-package.json')
 const namePattern = /^hoc-[a-z0-9-]{1,60}$/u
 
 /**
@@ -35,6 +37,22 @@ function readSkillName (skillMdPath) {
   return value === ''
     ? null
     : value
+}
+
+/**
+ * Tell whether a file holds JSON that parses.
+ *
+ * @param {string} jsonPath - Path to the file to parse.
+ * @returns {boolean} Whether it parses.
+ */
+function isParsableJson (jsonPath) {
+  try {
+    JSON.parse(readFileSync(jsonPath, 'utf8'))
+
+    return true
+  } catch {
+    return false
+  }
 }
 
 /**
@@ -125,6 +143,10 @@ const issues = [
   ...skillEntries
     .filter(it => it.name !== null && it.name !== it.folderName)
     .map(it => `name: ${it.name} does not match its folder: kit/skills/${it.folderName}/`),
+
+  ...[declarationSource]
+    .filter(it => existsSync(it) && !isParsableJson(it))
+    .map(() => 'Not valid JSON: kit/hora-package.json'),
 ]
 
 if (issues.length > 0) {
@@ -148,5 +170,11 @@ skillEntries.forEach(({ absolutePath, folderName }) => {
     { recursive: true }
   )
 })
+
+rmSync(declarationOutput, { force: true })
+
+if (existsSync(declarationSource)) {
+  cpSync(declarationSource, declarationOutput)
+}
 
 process.stdout.write(`Copied ${skillEntries.length} skills into ${outputRoot}\n`)

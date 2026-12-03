@@ -53,7 +53,7 @@ fact about the past, and the past does not move.**
 
 ## In a boilerplate, the version lives in `## Version`
 
-There is no `package.json` version to release and no tarball to publish. **The version of a
+There is no manifest version to release and no package to publish. **The version of a
 boilerplate is the line under `## Version` in `about-boilerplate.md`, and nothing else
 states it.**
 

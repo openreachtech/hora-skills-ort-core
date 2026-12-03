@@ -18,11 +18,11 @@ appears in the report as findings, `PASS` or `N/A`.
 
 | Look for | Finding when |
 | :-- | :-- |
-| A failure caught and discarded | A `catch` produces no error, no log and no state change — the caller cannot tell it failed |
+| A failure caught and discarded | A catch block produces no error, no log and no state change, so the caller cannot tell it failed |
 | A failure turned into a success-shaped value | An error path returns the same shape as success, so the caller proceeds on bad data |
 | The wrong error surfaced | The error returned differs from the one the specification names, or leaks internal detail outward |
-| A failure path that was never given a value to return | A branch falls through and returns `undefined` implicitly |
-| An `await` missing on a call that can reject | A rejection becomes unhandled and the failure surfaces somewhere unrelated |
+| A failure path that was never given a value to return | A branch falls through and returns nothing implicitly (`undefined` in JavaScript) |
+| A missing wait on an asynchronous call that can fail (a missing `await`) | The failure goes unhandled and surfaces somewhere unrelated |
 
 ## 3. Boundaries: transactions and side effects
 

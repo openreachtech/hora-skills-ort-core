@@ -20,7 +20,7 @@
 #   MAX_UNSTRUCTURED  the most commits one line may carry with no merge in it (8)
 #   TEST_PATTERN      what a test path looks like, as an extended regular expression
 #   SOURCE_PATTERN    what an implementation path looks like, as one
-#   LOCK_FILE         the lock file whose commits are counted (package-lock.json)
+#   LOCK_FILE         the lock file whose commits are counted (the first known lock file at <tip>, else package-lock.json)
 
 set -u
 
@@ -32,7 +32,16 @@ max_leaf_areas=${MAX_LEAF_AREAS:-3}
 max_unstructured=${MAX_UNSTRUCTURED:-8}
 test_pattern=${TEST_PATTERN:-'(^|/)(tests?|__tests__|spec)/'}
 source_pattern=${SOURCE_PATTERN:-'^(lib|src)/'}
-lock_file=${LOCK_FILE:-package-lock.json}
+lock_file=${LOCK_FILE:-}
+if [ -z "$lock_file" ]; then
+  for candidate in package-lock.json pnpm-lock.yaml yarn.lock Cargo.lock poetry.lock uv.lock Pipfile.lock Gemfile.lock composer.lock go.sum; do
+    if git cat-file -e "$tip:$candidate" 2>/dev/null; then
+      lock_file=$candidate
+      break
+    fi
+  done
+fi
+lock_file=${lock_file:-package-lock.json}
 
 findings=0
 

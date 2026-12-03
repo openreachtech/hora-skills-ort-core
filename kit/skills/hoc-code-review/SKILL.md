@@ -51,8 +51,8 @@ behind it. Without that document the first pass cannot be run; see
    path the user gave, (c) `docs/features/<feature-slug>/requirements.md` or the project's own
    specification location, (d) ask the user. Read every requirement and its acceptance criteria
    before reading any code.
-3. **Profile the project.** Read `package.json` (scripts, dependencies), find the entry point,
-   the configuration, the test layout and the convention set the project follows. The
+3. **Profile the project.** Read its manifest (commands and dependencies, e.g. `package.json`),
+   find the entry point, the configuration, the test layout and the convention set it follows. The
    convention pass is a check against *this project's* conventions, not against generic advice.
 4. **Run the three passes**, each against its detail file.
 5. **Run the project's lint command** and record the result as one line — or record that the
