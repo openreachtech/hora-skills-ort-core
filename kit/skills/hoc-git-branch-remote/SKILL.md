@@ -1,6 +1,6 @@
 ---
 name: hoc-git-branch-remote
-description: "The branches a repository keeps on its remote: `main` as the default branch, which branches may merge into `main` by kind of repository — npm package, boilerplate or application — and why a trunk's published history is never rewritten. Use before opening a trunk, a pull request into `main`, or a rewrite or force-push of a trunk, or when deciding whether `env`, `hotfix/xxxx` or `dev` may be used. How branches are cut and merged belongs to the git branch convention."
+description: "The branches a repository keeps on its remote: `main` as the default branch, which branches may merge into `main` by kind of repository (package, boilerplate or application), and why a trunk's published history is never rewritten. Use before opening a trunk, a pull request into `main`, or a rewrite or force-push of a trunk, or when deciding whether `env`, `hotfix/xxxx` or `dev` may be used. How branches are cut and merged belongs to the git branch convention."
 ---
 
 # Git: Remote Branches
@@ -20,18 +20,18 @@ the repository is, because what reaches `main` is what the repository releases.
 
 | Kind of repository | May merge into `main` |
 | :-- | :-- |
-| npm package | `release/x.x.x`, `env` |
+| package | `release/x.x.x`, `env` |
 | boilerplate | `release/x.x.x` |
 | application | `release/x.x.x`, `env`, `hotfix/xxxx` |
 
-- **An npm package follows Git Flow.** A version reaches `main` through `release/x.x.x`, and
-  `env` carries what the published tarball does not hold, which needs no version.
+- **A published package follows Git Flow.** A version reaches `main` through `release/x.x.x`, and
+  `env` carries what the published artifact does not hold, which needs no version.
 - **A boilerplate takes `release/x.x.x` alone.** Why the others are refused there belongs to
   `/hoc-boilerplate`.
 - **An application developed with Hora Kit takes `release/x.x.x`, `env` and `hotfix/xxxx`.**
-  `hotfix/xxxx` is the application's alone; neither an npm package nor a boilerplate merges one.
-- **`hotfix/xxxx` exists for the case with no time to run a version through.** An npm package is
-  published to the registry and taken from there, and a boilerplate is there to be cloned into
+  `hotfix/xxxx` is the application's alone; neither a package nor a boilerplate merges one.
+- **`hotfix/xxxx` exists for the case with no time to run a version through.** A package is
+  published to a registry and taken from there, and a boilerplate is there to be cloned into
   other repositories; both reach their users through a version. An application runs in front of
   its users, and a failure there is measured in a different sense of time altogether — the fix
   goes out before a release could be cut for it.
