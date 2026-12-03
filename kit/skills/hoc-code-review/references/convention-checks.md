@@ -11,7 +11,7 @@ it. A finding of the form "this would be cleaner as X" is not a convention findi
 preference, and preferences are excluded by the review rules.
 
 - Load the project's convention set first — the shared coding conventions the project follows
-  (naming, class design and members, module structure, contracts and JSDoc, comments, constants,
+  (naming, class design and members, module structure, contracts and doc comments, comments, constants,
   errors, coding style, documentation), plus anything the project states in its own instruction
   file.
 - Where the conventions — including the reference files beside them — state nothing on a point,
@@ -92,14 +92,15 @@ Each category appears in the report as findings, `PASS` or `N/A`.
   class per responsibility rather than a file of loose functions.
 - Nothing new is exported that no other module consumes.
 
-### C4. Contracts, types and JSDoc
+### C4. Contracts, types and doc comments
 
 - Arguments and return values follow the project's contract conventions, including how arguments
   are passed (positional versus named) and what a value-producing member returns when it cannot
   produce a value.
 - Type declarations exist where the project requires them, and describe the actual shape.
-- JSDoc follows the project's convention and is not contradicted by the code — a documented type
-  that the implementation does not honour is a finding, and the wrong one to fix is the JSDoc.
+- Doc comments (JSDoc in a JavaScript project) follow the project's convention and are not
+  contradicted by the code. A documented type that the implementation does not honour is a
+  finding, and the wrong one to fix is the doc comment.
 
 ### C5. Comments
 
@@ -147,7 +148,7 @@ Each category appears in the report as findings, `PASS` or `N/A`.
 
 | Severity | When |
 | :-- | :-- |
-| `HIGH` | The departure will produce a defect — a JSDoc contract the code violates, an error identifier a caller cannot match on |
+| `HIGH` | The departure will produce a defect, such as a documented contract the code violates, an error identifier a caller cannot match on |
 | `MEDIUM` | The departure will mislead the next reader, or splits one concept across two conventions |
 | `LOW` | A local departure with no consequence beyond consistency |
 | `INFO` | The project has no convention on the point; noted so it can be decided |
