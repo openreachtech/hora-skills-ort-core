@@ -5,7 +5,8 @@ description: "Comment-writing conventions — what a comment says (the why, neve
 
 # Shared: Comments
 
-Conventions related to comment writing. Applies across JSDoc, block comments (`/* */`) and inline comments (`//`).
+Conventions related to comment writing. Applies across doc comments, block comments and inline comments (in JavaScript: JSDoc, `/* */`
+and `//`).
 
 ## Language
 
@@ -42,7 +43,7 @@ end of a line only where moving it there keeps the code's format from breaking:
 
 - **A seeder or a test's `cases` written one element per line.** A comment on a line of its own
   would sit between two elements and break the run of one element per line.
-- **An ESLint option that overrides a default.** The default value goes at the end of the line,
+- **A linter option that overrides a default.** The default value goes at the end of the line,
   written as the value alone, so the option keeps the layout it has everywhere else.
 
 ```javascript
@@ -148,10 +149,11 @@ between the two markers keeps its leading `*`.
  */
 ```
 
-## Lines are commented out with `//`, never with a block comment
+## Lines are commented out with line comments, never with a block comment
 
-**Where several lines are commented out, each takes its own `//`.** A block comment is not used
-for it: `/* */` does not nest, so a block wrapped around code that already holds a block comment
+**Where several lines are commented out, each takes its own line-comment marker (`//` in
+JavaScript).** A block comment is not used for it: block comments do not nest in most
+languages, `/* */` among them, so a block wrapped around code that already holds a block comment
 ends at that comment's `*/`, and the rest of the code runs again.
 
 ```javascript
