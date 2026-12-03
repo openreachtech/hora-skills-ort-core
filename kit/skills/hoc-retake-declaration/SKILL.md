@@ -59,11 +59,12 @@ Dropping the default to preserve some finer property of the behaviour trades the
 a detail. Where the two cannot both be had, the contract wins and the finer property waits for the
 version that may change it.
 
-**Where the member gaining the parameter is the constructor, the default goes on the factory
-method**, since a constructor decides no value (the rule of `/hoc-classes-constructor`). The parameter it
-gains stays bare, and `.create()` supplies what the existing calls relied on. The contract is
-kept where callers actually stand: they reach the class through the factory method, never through
-`new`. The class conventions settle that division; this is only where a retake meets it.
+**Where the member gaining the parameter is the constructor, the default goes where callers build
+the class.** In JavaScript that is the factory method, since a constructor decides no value (the
+rule of `/hoc-classes-constructor`): the parameter stays bare, and `.create()` supplies what the
+existing calls relied on, because callers reach the class through it and never through `new`. In a
+language whose callers call the constructor itself, the default goes on the constructor. The class
+conventions settle that division; this is only where a retake meets it.
 
 ## How often a default is evaluated is part of what callers see
 
