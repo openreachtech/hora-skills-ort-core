@@ -1,6 +1,6 @@
 ---
 name: hoc-vscode-cspell
-description: "Conventions for the spell checker's vocabulary in `.vscode/cspell.json`, and for settling the words it reports. Use when cspell flags a word, when adding to or pruning `words:` or `ignoreWords:`, or when tempted to reword code to silence it. How names are spelled in the first place belongs to the naming convention; a lint rule that fires belongs to the ESLint conventions."
+description: "Conventions for the spell checker's vocabulary in `.vscode/cspell.json`, and for settling the words it reports. Use when cspell flags a word, when adding to or pruning `words:` or `ignoreWords:`, or when tempted to reword code to silence it. How names are spelled in the first place belongs to the naming convention; a lint rule that fires belongs to the linter conventions."
 ---
 
 # VS Code cspell
@@ -65,8 +65,9 @@ That is mostly a test value.
 uses, so a word that has left the repository leaves the vocabulary too. Check against the tracked
 files (`git ls-files`), not against whatever happens to be in the working tree.
 
-**Do not add `ignorePaths:` for `node_modules/`.** cspell skips `node_modules/` by default, so an
-exclusion written for it excludes nothing and only suggests that something needed excluding.
+**Do not add `ignorePaths:` for a directory cspell already skips by default**, such as
+`node_modules/`. An exclusion written for it excludes nothing and only suggests that something
+needed excluding.
 
 ## Recording the work
 
@@ -91,8 +92,8 @@ commits that carry the work, the sections stand in this order:
 
 ## Not a lint rule
 
-**ESLint goes the other way, and the two are not to be reasoned from each other.** A lint rule
+**A linter goes the other way, and the two are not to be reasoned from each other.** A lint rule
 that fires is a judgement about code, so the code changes and relaxing the rule is the last
-resort — see `/hoc-eslint-config`. A spelling vocabulary records words, so the vocabulary changes
+resort (for ESLint, see `/hoc-eslint-config`). A spelling vocabulary records words, so the vocabulary changes
 and rewording the code is the last resort. Carrying either order across to the other gets it
 backwards.
