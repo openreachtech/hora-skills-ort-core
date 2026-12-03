@@ -107,7 +107,8 @@ criterion: filling each line to a margin breaks wherever the word count happens 
 
 **A block comment written over more than one line takes three lines at the least**: the opening
 marker on a line of its own, the text, and the closing marker on a line of its own. Every line
-between the two markers keeps its leading `*`.
+between the two markers keeps its leading `*` where the language's block comment carries one, as
+JavaScript's does.
 
 ```javascript
 // NG: two lines, with the text sharing a line with each marker
