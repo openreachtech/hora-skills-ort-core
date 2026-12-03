@@ -37,14 +37,14 @@ first, and a case built on that will be built out of the costs somebody else bea
 and raising them is within reach of an adversary with means. Neither settles whether the code is
 safe to run.
 
-**The tarball is read.** Not the repository it claims to be built from — the artefact the registry
-will hand over:
+**The published package is read.** Not the repository it claims to be built from, but the artefact
+the registry will hand over (the tarball, for npm):
 
 | What to look for | Why |
 | :-- | :-- |
 | Code that does not correspond to what the package says it does | The published artefact and the source are two different things |
 | Any outbound network access | A tool with no reason to reach the network reaching it is the finding |
-| `install` scripts, and what they run | They execute before anybody has read a line |
+| Install-time scripts or hooks (`install` scripts, for npm), and what they run | They execute before anybody has read a line |
 | Files the package has no reason to ship | Credentials harvesters arrive as ordinary-looking extras |
 
 **Anything doubtful stops the adoption and goes to a person.** The finding is reported with what
@@ -57,7 +57,7 @@ lives.
 
 ## The wrapper
 
-**Where a tool is adopted, exactly one module names it.** Its `import` lives there and every call
+**Where a tool is adopted, exactly one module names it.** Its import statement lives there and every call
 into it is made from there, so the tool's surface never reaches the rest of the project.
 
 **The reason is the lint configuration.** A third-party interface breaks naming conventions
