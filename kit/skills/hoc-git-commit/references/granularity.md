@@ -138,7 +138,7 @@ and why it is the one that turns the suite red, belongs to the commit order conv
 
 **A new module never shares a commit with another module, and never shares one with its own
 tests. There is no exception to either.** One new class takes its tests, then its implementation,
-then its entry in the export barrel (if any), three commits of its own, so two classes are six. This is
+then its barrel entry if it has one. Three commits of its own, or two with no barrel. This is
 the coding charter's *Keep Everything One by One* applied to history: a commit the reader has to
 pull two facts out of is the oversight trap the charter names, and the subject line is where the
 second fact goes missing.
