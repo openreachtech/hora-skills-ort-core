@@ -67,14 +67,16 @@ re-run the whole suite ──▶ back to the top
 
 ## Before running anything
 
-1. **Discover how this project runs its tests.** Read `package.json` scripts and the test
+1. **Discover how this project runs its tests.** Read where the project defines its commands (a
+   scripts table such as `package.json`, a `Makefile`, a task-runner file) and the test
    configuration. Use the project's own command; do not invent one.
    - **A subset runs through that same command**, with the filter passed to it rather than to a
-     runner invoked directly — `<the project's test script> -- <path or pattern>`. The script is
+     runner invoked directly, written as `<the project's test command> <filter>` (for npm,
+     `npm test -- <path or pattern>`). The command is
      not a convenience wrapper; it carries what the runner needs, and a runner started beside it
      starts without it.
    - **An invented command does not fail by saying so.** Measured: a runner invoked directly,
-     without the flag its project's script exports, reported a file under `node_modules` as
+     without the flag its project's script exports, reported a dependency file as
      unloadable and offered three fixes — add a compiler, widen a configuration key, raise the
      platform version. All three are work on the project; none was the cause. The symptoms are
      an environment problem's, so triage sends the reader hunting a setup that was never broken.
@@ -168,7 +170,7 @@ Every one of these appears when a suite will not go green. Each one means: stop 
 ## Red flags — stop and triage
 
 - Editing a test file before having classified the failure.
-- Reaching for `.skip`, `.todo`, a longer timeout or a retry.
+- Reaching for a skip or todo marker, a longer timeout or a retry.
 - Copying the received value from the failure output into the expected value.
 - Making a change without having read the failure output in this session.
 - Re-running "to see if it passes this time".
