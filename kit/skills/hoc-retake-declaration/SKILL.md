@@ -1,6 +1,6 @@
 ---
 name: hoc-retake-declaration
-description: "Conventions for redoing existing code without moving what its callers see, and for telling a retake from an update. Use before reshaping a class or a member that already has callers. The release that would admit a moved interface belongs to the npm publish convention."
+description: "Conventions for redoing existing code without moving what its callers see, and for telling a retake from an update. Use before reshaping a class or a member that already has callers. The release that would admit a moved interface belongs to the publish convention (npm, for a JavaScript package)."
 ---
 
 # Retake a Declaration
@@ -25,7 +25,7 @@ exists, the shape callers see is fixed and the work is done inside it.
   change nothing happens to depend on today is still a change to what may be depended on tomorrow,
   and the version is what tells consumers which they are holding.
 - The release that admits a moved interface, and where its version bump sits among the commits,
-  belong to the npm publish convention.
+  belong to the publish convention (`/hoc-npm-publish` for npm).
 
 ## Keep the logic where the callers already reach it
 
@@ -39,7 +39,7 @@ produces what the old body produced: it is a rewrite wearing the old name. Left 
 member cannot have changed, because nothing in it changed.
 
 ```javascript
-// The member that already has callers keeps the logic; the new one calls it
+// JavaScript: the member that already has callers keeps the logic; the new one calls it
 static supply (value, at = new Date()) {
   // the body that was already here, untouched
 }
@@ -51,8 +51,8 @@ supply (value) {
 
 ## An added argument carries a default
 
-**A parameter added to a member that already has callers takes a default, and that default is the
-existing call written down.** Not a convenience and not a taste: it is the only thing that keeps
+**A parameter added to a member that already has callers takes a default, or an overload that
+supplies one, and that default is the existing call written down.** Not a convenience and not a taste: it is the only thing that keeps
 the calls already out there meaning what they meant.
 
 Dropping the default to preserve some finer property of the behaviour trades the contract away for
@@ -60,15 +60,16 @@ a detail. Where the two cannot both be had, the contract wins and the finer prop
 version that may change it.
 
 **Where the member gaining the parameter is the constructor, the default goes on the factory
-method**, since a constructor decides no value (`/hoc-classes-constructor`). The parameter it
+method**, since a constructor decides no value (the rule of `/hoc-classes-constructor`). The parameter it
 gains stays bare, and `.create()` supplies what the existing calls relied on. The contract is
 kept where callers actually stand: they reach the class through the factory method, never through
 `new`. The class conventions settle that division; this is only where a retake meets it.
 
 ## How often a default is evaluated is part of what callers see
 
-**A default is evaluated where it is written, as often as that member is called** — so moving one
-from an inner member to an outer one changes the result while the signature stays identical.
+**Where a language evaluates a default when the member is called, as JavaScript does, the default
+runs as often as that member is called**, so moving one from an inner member to an outer one changes
+the result while the signature stays identical.
 
 Measured on a member that maps over its input and hands each element to a second member, with the
 same default written on each: on the inner member it was evaluated once per element, on the outer
