@@ -16,7 +16,7 @@ The coding charter for ORT development. It aims to minimize the reader's burden 
 
 - Code is written to be read by others. Hiding information out of laziness only increases the reader's effort.
 - Our job is to write code, not to omit it. Syntactic sugar is the furthest thing from our values.
-- However, widely adopted and established constructs — such as `class` (sugar over prototype inheritance) or `async`/`await` (broadly, sugar over Promises) — are not regarded as syntactic sugar. For constructs whose "sugar-ness" differs between the broad and narrow senses, use only those approved on a whitelist.
+- However, widely adopted and established constructs of a language are not syntactic sugar. In JavaScript, `class` (sugar over prototypes) and `async`/`await` (broadly, sugar over Promises) count. For constructs whose "sugar-ness" differs between the broad and narrow senses, use only those approved on a whitelist.
 
 ## (3) Write Code Like Carving on a Slab
 
