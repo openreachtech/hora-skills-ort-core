@@ -1,14 +1,14 @@
 ---
 name: hoc-npm-raise-deps
-description: "How a project's declared dependency versions are raised to the newest release each declared range already permits, including one whose new release has moved to another registry. A major a range excludes is a decision of its own and not this pass. Use when raising dependency versions or comparing them against the registry. Resolving an advisory belongs to the vulnerability convention, and an install script to the install-scripts convention."
+description: "How a project's declared dependency versions are raised to the newest release each declared range already permits, including one whose new release has moved to another registry. A major a range excludes is a decision of its own and not this pass. Use when raising dependency versions or comparing them against the registry. Resolving an advisory belongs to the vulnerability convention, vetting a release to the version-vetting convention, and an install script to the install-scripts convention."
 ---
 
 # npm Raise Deps
 
 Raising a project's declared dependency versions is one pass with three parts: **read what
-the registry publishes, write each move down, and resolve the tree once at the end.** The
-parts are in that order for a reason, and most of what goes wrong here is a part taken out
-of it.
+the registry publishes and vet each release it would take, write each move down, and resolve
+the tree once at the end.** The parts are in that order for a reason, and most of what goes
+wrong here is a part taken out of it.
 
 **The registry is what the pass reads, not where it moves to.** A declared range is the
 ceiling: the pass takes each entry to the newest release its own range already permits, and
@@ -41,6 +41,29 @@ already permitted, and in every one of the four the lockfile held the older rele
   major their range excludes. **Only the middle group is this pass.** A major is a decision
   of its own, one per package, and grouping several into one pass hides which of them broke
   something.
+
+## A release younger than the quarantine waits for a later pass
+
+**This pass keeps the release-age quarantine.** An entry whose newest permitted release is
+younger than the quarantine is left where it is, and a later pass takes it once the release is
+old enough. Waiting costs nothing here: the raise records what the project was last known to
+work against, and no work stops for want of that release.
+
+- **The exception route is not this pass's.** Taking one held-back version past the quarantine
+  is for a version wanted as an advisory's fix, or for a feature its release has just
+  published, and `/hoc-npm-vulnerability` and `/hoc-npm-install` take those. A raise with
+  neither reason has no case to open it.
+
+## Each release is vetted before it is written down
+
+**The release a raise would take is read before the range that names it is written.** A raise
+brings in a version nobody on the project has read, and passing the quarantine says only that
+nobody has reported anything. So the newest release each entry's range permits goes through
+`/hoc-npm-vet-version` first, whether or not an advisory is behind the pass.
+
+- **An entry whose release fails the read is not raised.** Its range stays where it is, the
+  finding is reported as `/hoc-npm-vet-version` says, and the pass goes on with the other
+  entries.
 
 ## Raising a floor is a record, not an upgrade
 

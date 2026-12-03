@@ -331,6 +331,30 @@ generateValue () {
 }
 ```
 
+**(3) The same branch is not packed into optional chaining and `??`**
+
+Optional chaining followed by a fallback is a branch to a value of another kind, written without
+the `?` and `:`. It falls under (1) and (2) alike, and is written out the same way.
+
+```javascript
+// NG: the branch and the null fallback packed into one statement
+return this.findInvalidRule()?.createError({
+  label,
+})
+  ?? null
+
+// OK: the absent case returns on its own line
+const invalidRule = this.findInvalidRule()
+
+if (invalidRule === null) {
+  return null
+}
+
+return invalidRule.createError({
+  label,
+})
+```
+
 ## How the elements of an array are treated
 
 - That every element is treated alike, that none is reached by subscript, and the exceptions for
