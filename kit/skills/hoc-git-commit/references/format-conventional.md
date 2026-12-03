@@ -60,7 +60,7 @@ feat(resolver): add unlockClientMemberSignIn mutation
   detail file.
 - When two types would both fit, the commit is doing two things. Split it.
 - **`deps` covers the lock file too.** Installing, uninstalling and moving a version all take
-  it, and so does the `package-lock.json` regenerated with them. A lock file records how the
+  it, and so does the lock file (`package-lock.json` in npm) regenerated with them. A lock file records how the
   dependency tree resolved; it is not tooling config, and one operation split across two types
   breaks the thread for whoever reads the history back.
 - To pick out only the packages added — for release notes, say — filter on **the verb**, not

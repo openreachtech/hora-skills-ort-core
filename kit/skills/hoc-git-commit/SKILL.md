@@ -282,8 +282,8 @@ before.
   - **The commits in between leave a reference pointing at the old place**, until the last of
     them lands. The sub-branch carrying them merges as one, so the trunk never holds that
     state.
-- **A class lives in a file of its own name, so renaming a class always renames its file, and the
-  file name is changed in commits that carry nothing else.** They come first, the test's file and
+- **Where a class lives in a file of its own name, as in JavaScript, renaming the class renames its
+  file, in commits that carry nothing else.** They come first, the test's file and
   then the implementation's, under the `Rename` verb:
 
   ```
@@ -416,15 +416,14 @@ before.
   subject leaves open whether the logic landed somewhere or went away.
 - **`Install` and `Uninstall` name the dependency, not the file that records it.** `Install
   date-fns 4.1.0` and `Uninstall date-fns` say what the project now depends on, or no longer
-  does. Reaching instead for `Add`, or for `Kick out`, would describe an edit to `package.json`,
+  does. Reaching instead for `Add`, or for `Kick out`, would describe an edit to the manifest (`package.json` in JavaScript),
   which is merely where the fact is written down. A version change to a dependency already
   installed is `Update`.
 - **A generated file is committed under its file name and how it was generated, never under
   what it contains.** A lock file, generated types, a build output, a snapshot: the subject
-  names the file and the command that produced it, and lists none of the contents. For
-  `package-lock.json` the form is `Update package-lock.json after npm <command>` —
-  `after npm install`, `after npm update`, `after npm audit fix`, naming whatever produced the
-  file.
+  names the file and the command that produced it, and lists none of the contents. For a lock
+  file the form is `Update <lock file> after <tool> <command>`, as with npm: `after npm install`,
+  `after npm update`, `after npm audit fix`.
 
   ```
   Update package-lock.json after npm install
@@ -433,34 +432,34 @@ before.
 
   A generated file is not a decision of its own. It is the recorded outcome of one, and the
   command is the only thing about it a reader cannot recover from the diff — the versions are
-  right there, and which of `install`, `update` or `audit fix` resolved them is not. Naming the
+  right there, and which command resolved them is not. Naming the
   version or the packages instead would restate what the commit before it already said, and
   lose the operation.
-  - **A change to `package.json` is followed by the commit that moves the lock file, and one lock
+  - **A change to the manifest is followed by the commit that moves the lock file, and one lock
     commit serves everything that goes out as one pull request.** The shape is the same whether
-    the version moved is a dependency's or the project's own. Each change moves `package.json` in
+    the version moved is a dependency's or the project's own. Each change moves the manifest in
     a commit of its own and names the decision — `Install date-fns 4.1.0` for a dependency,
     `Update the package version to 0.8.0 in package.json` for the project's own bump. The lock
     commit moves the lock file once, after the last of those changes, and names the command that
     regenerated it. Neither stands in for the other, and folding them together would hide which
     of the two a later revert has to undo.
-    - **The command runs once, when `package.json` is complete for the pull request.** Measured:
+    - **The command runs once, when the manifest is complete for the pull request.** Measured:
       a lock file regenerated once at the end came out identical to the one built up change by
       change, so a lock commit after each change recorded nothing the last one does not, and
       each cost a regeneration.
-    - **The commits between leave `package.json` and the lock file out of step**, until the lock
+    - **The commits between leave the manifest and the lock file out of step**, until the lock
       commit lands, and the branch is not offered for review before it does. Nothing runs an
       install from a commit in the middle, which is the test `granularity.md` sets for what
       counts as broken.
-  - **The pair is owed by every field the lock file mirrors, not by versions alone.** A lock
-    file carries the package's own `name:` as well, in its root object and again in the entry
+  - **The pair is owed by every field the lock file mirrors, not by versions alone.** An npm
+    lock file carries the package's own `name:` as well, in its root object and again in the entry
     for the project itself, so renaming a package leaves it stale in two places and the same
     two commits are owed: `Fulfill name: in package.json`, then `Update package-lock.json
     after npm install`.
-    - **An install from the lock file does not regenerate it.** Measured after a `name:`
-      change: `npm ci` succeeded and left both copies of the old name where they were, and
-      `npm install` then rewrote exactly those two lines and moved no dependency. A working
-      tree that comes back clean from `npm ci` is therefore no evidence that the lock file is
+    - **An install from the lock file does not regenerate it.** Measured with npm after a
+      `name:` change: `npm ci` succeeded and left both copies of the old name where they were,
+      and `npm install` then rewrote exactly those two lines and moved no dependency. A working
+      tree that comes back clean from such an install is therefore no evidence that the lock file is
       in step.
 - **A subject describes a transition, never a state.** `Don't disable the action button when
   the competition is completed` describes a state the code should hold; `Allow the action button
