@@ -85,7 +85,7 @@
 | スキル | 概要 |
 | :-- | :-- |
 | `hoc-git-branch` | リポジトリが持つブランチの規約。名前で決まる 5 本のトランクとその役割が課すもの、flow ごとに `main` から切ってよいもの、一般ブランチの命名、トランクを開く空のマーカーコミット、サブブランチを閉じる `--no-ff` マージとその件名、rebase が必ず取る `-r`、そしてブランチがまだ何かを持っているか、捨ててよいかを見分けるもの。 |
-| `hoc-git-branch-remote` | リポジトリが remote に持つブランチ。default branch は `main` とし、`main` に merge できるブランチはリポジトリの種別（npm package、boilerplate、application）で決まり、trunk の公開済みの履歴は書き換えません。 |
+| `hoc-git-branch-remote` | リポジトリが remote に持つブランチ。default branch は `main` とし、`main` に merge できるブランチはリポジトリの種別（package、boilerplate、application）で決まり、trunk の公開済みの履歴は書き換えません。 |
 | `hoc-git-commit` | コミットの規約。1 コミットに含める粒度、メッセージ形式(命令形 / Conventional Commits をプロジェクト単位で選択)、両者で共通の動詞語彙。 |
 | `hoc-git-commit-order` | コミットを並べる順序。最初のコミットでテストを赤にする（足すならテストが先、消す・上限を下げるなら実装が先）。そのあとは振る舞い、構造、追加の順。 |
 | `hoc-git-prohibit-destructive-commands` | 壊したものが返ってこないために、このライブラリが実行しない git コマンド。変更や未追跡ファイルを消すもの（とりわけ `git reset --hard` と `git clean`）、どの ref も名指していない object を消すもの、そして代わりに作業を保持する `git stash -u` と一時コミット。 |

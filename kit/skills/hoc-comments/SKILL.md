@@ -1,11 +1,12 @@
 ---
 name: hoc-comments
-description: "Comment-writing conventions — what a comment says (the why, never a restatement, no annotation but `NOTE:`), where an inline comment stands (above the code, at a line end only to keep a format), where a long comment breaks (at a clause, never at a column), the form of a multi-line block, and lines commented out with `//`. Use when writing or reviewing any comment, or when commenting lines out. Which language a comment is written in belongs to the writing-language convention."
+description: "Comment-writing conventions, covering what a comment says (the why, never a restatement, no annotation but `NOTE:`), where an inline comment stands (above the code, at a line end only to keep a format), where a long comment breaks (at a clause, never at a column), the form of a multi-line block, and lines commented out with the line-comment marker (`//` in JavaScript). Use when writing or reviewing any comment, or when commenting lines out. Which language a comment is written in belongs to the writing-language convention."
 ---
 
 # Shared: Comments
 
-Conventions related to comment writing. Applies across JSDoc, block comments (`/* */`) and inline comments (`//`).
+Conventions related to comment writing. Applies across doc comments, block comments and inline comments (in JavaScript: JSDoc, `/* */`
+and `//`).
 
 ## Language
 
@@ -42,7 +43,7 @@ end of a line only where moving it there keeps the code's format from breaking:
 
 - **A seeder or a test's `cases` written one element per line.** A comment on a line of its own
   would sit between two elements and break the run of one element per line.
-- **An ESLint option that overrides a default.** The default value goes at the end of the line,
+- **A linter option that overrides a default.** The default value goes at the end of the line,
   written as the value alone, so the option keeps the layout it has everywhere else.
 
 ```javascript
@@ -106,7 +107,8 @@ criterion: filling each line to a margin breaks wherever the word count happens 
 
 **A block comment written over more than one line takes three lines at the least**: the opening
 marker on a line of its own, the text, and the closing marker on a line of its own. Every line
-between the two markers keeps its leading `*`.
+between the two markers keeps its leading `*` where the language's block comment carries one, as
+JavaScript's does.
 
 ```javascript
 // NG: two lines, with the text sharing a line with each marker
@@ -148,10 +150,11 @@ between the two markers keeps its leading `*`.
  */
 ```
 
-## Lines are commented out with `//`, never with a block comment
+## Lines are commented out with line comments, never with a block comment
 
-**Where several lines are commented out, each takes its own `//`.** A block comment is not used
-for it: `/* */` does not nest, so a block wrapped around code that already holds a block comment
+**Where several lines are commented out, each takes its own line-comment marker (`//` in
+JavaScript).** A block comment is not used for it: block comments do not nest in most
+languages, `/* */` among them, so a block wrapped around code that already holds a block comment
 ends at that comment's `*/`, and the rest of the code runs again.
 
 ```javascript
